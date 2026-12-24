@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Контакты — Чайный дом «Уют»</title>
+</head>
+
+<body class="page-contacts">
+
+<header>
+  <div class="container" style="display: flex; align-items: center; justify-content: space-between; position: relative;">
+    
+    <div class="header-left-menu-box">
+      <a href="#side-navigation-panel" class="side-nav-trigger-btn">☰ Разделы</a>
+    </div>
+
+    <div class="logo">
+      <a href="index.html" class="logo-link">
+        <img src="images/logo6.jpg" alt="Логотип" class="logo-icon">
+        <span>Чайный дом «Уют»</span>
+      </a>
+    </div>
+    
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="menu.html">Меню</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="about.html">О нас</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+
+  </div>
+</header>
+
+<main class="contacts-page">
+
+  <div class="contacts-hero-title">
+    <h1 class="title-main">Свяжитесь с нами</h1>
+    <p class="contacts-hero-subtitle">Подскажем по чаю, подберём столик и с радостью ответим на вопросы</p>
+  </div>
+
+  <section class="contact-info container">
+    <div class="contact-card">
+      <h3>📍 Адрес</h3>
+      <p>Майкоп, Станица Ханская, ул. Ленина 54</p>
+    </div>
+
+    <div class="contact-card">
+      <h3>📞 Телефон</h3>
+      <p><a href="tel:+79628610815">+7 (962) 861-08-15</a></p>
+    </div>
+
+    <div class="contact-card">
+      <h3>🕐 Время работы</h3>
+      <p>10:00 – 22:00 ежедневно</p>
+    </div>
+  </section>
+
+  <section class="booking container">
+    
+    <style>
+      .js-dropdown {
+        position: relative;
+        width: 100%;
+        margin-bottom: 15px;
+        font-family: inherit;
+      }
+      .js-dropdown-header {
+        padding: 11px 15px;
+        background: #fff;
+        border: 1px solid #5C4033;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+        font-size: 15px;
+      }
+      .js-dropdown-list {
+        display: none;
+        position: absolute;
+        top: 105%;
+        left: 0;
+        width: 100%;
+        max-height: 240px;
+        overflow-y: auto;
+        background: #fff;
+        border: 1px solid #5C4033;
+        border-radius: 8px;
+        z-index: 999;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        box-sizing: border-box;
+      }
+      .js-dropdown.active .js-dropdown-list {
+        display: block;
+      }
+      .js-dropdown.active .js-dropdown-header span {
+        transform: rotate(180deg);
+      }
+      .js-dropdown-item {
+        padding: 8px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #f2f2f2;
+        font-size: 14px;
+        transition: background 0.2s ease;
+      }
+      .js-dropdown-item:last-child {
+        border-bottom: none;
+      }
+      .js-dropdown-item:hover {
+        background: #FAF6F0;
+      }
+      .js-dropdown-item.has-count {
+        background: #fdfaf4;
+        font-weight: bold;
+      }
+      
+      .counter-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff;
+        border: 1px solid #c2b4a8;
+        border-radius: 6px;
+        padding: 2px 4px;
+      }
+      .count-btn {
+        background: none;
+        border: none;
+        color: #5C4033;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        padding: 2px 8px;
+        transition: color 0.2s;
+      }
+      .count-btn:hover {
+        color: #a07855;
+      }
+      .count-num {
+        font-size: 14px;
+        min-width: 14px;
+        text-align: center;
+        color: #333;
+      }
+      
+      #dessertDropdown {
+        margin-bottom: 20px;
+      }
+    </style>
+    
+    <h2 class="title-section">
+      Бронирование столика
+      <a href="#rules-popup" class="book-hint-trigger-btn" title="Информация о бронировании">?</a>
+    </h2>
+
+    <div id="rules-popup" class="book-hint-overlay">
+      <div class="book-hint-container">
+        <a href="#" class="book-hint-close-cross">×</a>
+        <div class="book-hint-header">
+          <h3>Правила бронирования 🍵</h3>
+          <p class="book-hint-subtitle">Коротко о том, как проходит бронь в «Уюте»</p>
+        </div>
+        <ul class="book-rules-list">
+          <li><span>Часы работы:</span> принимаем гостей и бронирования ежедневно с 10:00 до 22:00.</li>
+          <li><span>Ожидание стола:</span> бронь держится 20 минут после указанного времени; при задержке лучше позвонить заранее.</li>
+          <li><span>Компании:</span> онлайн-форма рассчитана на 1–10 гостей, для больших встреч свяжитесь с нами напрямую.</li>
+          <li><span>Предзаказ:</span> выбранные чай и десерты можно подготовить к вашему приходу.</li>
+          <li><span>Стоимость:</span> само бронирование столика бесплатное.</li>
+        </ul>
+        <div style="text-align: center; margin-top: 20px;">
+          <a href="#" class="btn" style="min-width: auto; padding: 9px 24px;">Понятно</a>
+        </div>
+      </div>
+    </div>
+
+    <form action="https://formspree.io/f/mzdkeprk" method="POST" class="booking-form" id="bookingForm">
+
+      <label>Ваше имя</label>
+      <input type="text" name="name" placeholder="Например: Иван" minlength="2" maxlength="30" required>
+
+<label>Телефон</label>
+      <input type="tel" name="phone" id="phoneInput" placeholder="+7 912 345-67-89"
+        pattern="\+7 \d{3} \d{3}-\d{2}-\d{2}" inputmode="numeric" autocomplete="tel" required>
+
+      <label>Дата бронирования</label>
+      <input type="date" name="date" min="2026-01-01" required>
+
+      <label>Время</label>
+      <input type="time" name="time" min="10:00" max="22:00" required>
+
+      <label>Количество гостей</label>
+      <input type="number" name="people" placeholder="От 1 до 10" min="1" max="10" required>
+
+      <label>Выберите чай к столу (необязательно)</label>
+      <div class="js-dropdown" id="teaDropdown">
+        <div class="js-dropdown-header">Нажмите, чтобы выбрать чай... <span>▼</span></div>
+        <div class="js-dropdown-list">
+          <div class="js-dropdown-item" data-name="Зелёный чай (160 ₽)">
+            <span class="item-text">Зелёный чай (160 ₽)</span>
+            <img src="images/teaa1.jpg" alt="Зелёный чай" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Чёрный чай (170 ₽)">
+            <span class="item-text">Чёрный чай (170 ₽)</span>
+            <img src="images/teaa2.jpg" alt="Чёрный чай" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Молочный улун (180 ₽)">
+            <span class="item-text">Молочный улун (180 ₽)</span>
+            <img src="images/teaa3.jpg" alt="Молочный улун" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Матча (190 ₽)">
+            <span class="item-text">Матча (190 ₽)</span>
+            <img src="images/teaa4.jpg" alt="Матча" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Чай с молоком (200 ₽)">
+            <span class="item-text">Чай с молоком (200 ₽)</span>
+            <img src="images/teaa5.jpg" alt="Чай с молоком" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Би Ло Чунь (210 ₽)">
+            <span class="item-text">Би Ло Чунь (210 ₽)</span>
+            <img src="images/teaa6.jpg" alt="Би Ло Чунь" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Красный чай (220 ₽)">
+            <span class="item-text">Красный чай (220 ₽)</span>
+            <img src="images/teaa7.jpg" alt="Красный чай" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Шу пуэр (230 ₽)">
+            <span class="item-text">Шу пуэр (230 ₽)</span>
+            <img src="images/teaa8.jpg" alt="Шу пуэр" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Жасминовый чай (240 ₽)">
+            <span class="item-text">Жасминовый чай (240 ₽)</span>
+            <img src="images/teaa9.jpg" alt="Жасминовый чай" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Холодный чай со льдом (250 ₽)">
+            <span class="item-text">Холодный чай со льдом (250 ₽)</span>
+            <img src="images/teaa10.jpg" alt="Холодный чай со льдом" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Чай с мёдом (240 ₽)">
+            <span class="item-text">Чай с мёдом (240 ₽)</span>
+            <img src="images/teaa11.jpg" alt="Чай с мёдом" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Чай с лимоном (240 ₽)">
+            <span class="item-text">Чай с лимоном (240 ₽)</span>
+            <img src="images/tea35.jpg" alt="Чай с лимоном" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Имбирный чай c лимоном (240 ₽)">
+            <span class="item-text">Имбирный чай c лимоном (240 ₽)</span>
+            <img src="images/teaa13.png" alt="Имбирный чай с лимоном" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Чай с малиной и мятой (240 ₽)">
+            <span class="item-text">Чай с малиной и мятой (240 ₽)</span>
+            <img src="images/teaa14.jpg" alt="Чай с малиной и мятой" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Да Хун Пао (260 ₽)">
+            <span class="item-text">Да Хун Пао (260 ₽)</span>
+            <img src="images/teaa15.jpg" alt="Да Хун Пао" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Облепиховый чай (240 ₽)">
+            <span class="item-text">Облепиховый чай (240 ₽)</span>
+            <img src="images/teaa16.jpg" alt="Облепиховый чай" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Тайский синий чай (210 ₽)">
+            <span class="item-text">Тайский синий чай (210 ₽)</span>
+            <img src="images/teaa17.jpg" alt="Тайский синий чай" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Гречишный чай (Ку Цяо) (190 ₽)">
+            <span class="item-text">Гречишный чай (Ку Цяо) (190 ₽)</span>
+            <img src="images/teaa18.jpg" alt="Гречишный чай" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+        </div>
+        <input type="hidden" name="Выбранный_Чай" id="teaInput">
+      </div>
+
+      <label>Выберите десерт к столу (необязательно)</label>
+      <div class="js-dropdown" id="dessertDropdown">
+        <div class="js-dropdown-header">Нажмите, чтобы выбрать десерт... <span>▼</span></div>
+        <div class="js-dropdown-list">
+          <div class="js-dropdown-item" data-name="Тирамису (195 ₽)">
+            <span class="item-text">Тирамису (195 ₽)</span>
+            <img src="images/desert1.jpg" alt="Тирамису" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Моти (210 ₽)">
+            <span class="item-text">Моти (210 ₽)</span>
+            <img src="images/desert2.jpg" alt="Моти" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Паштел де ната (225 ₽)">
+            <span class="item-text">Паштел де ната (225 ₽)</span>
+            <img src="images/desert3.jpg" alt="Паштел де ната" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Пахлава (240 ₽)">
+            <span class="item-text">Пахлава (240 ₽)</span>
+            <img src="images/desert4.jpg" alt="Пахлава" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Панна котта (255 ₽)">
+            <span class="item-text">Панна котта (255 ₽)</span>
+            <img src="images/desert5.jpg" alt="Панна котта" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Макарон (270 ₽)">
+            <span class="item-text">Макарон (270 ₽)</span>
+            <img src="images/desert6.jpg" alt="Макарон" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Чизкейк (285 ₽)">
+            <span class="item-text">Чизкейк (285 ₽)</span>
+            <img src="images/desert7.jpg" alt="Чизкейк" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Крем-брюле (300 ₽)">
+            <span class="item-text">Крем-брюле (300 ₽)</span>
+            <img src="images/desert8.jpg" alt="Крем-брюле" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Торт вишневый (315 ₽)">
+            <span class="item-text">Торт вишневый (315 ₽)</span>
+            <img src="images/desert9.jpg" alt="Торт вишневый" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+          <div class="js-dropdown-item" data-name="Брауни (330 ₽)">
+            <span class="item-text">Брауни (330 ₽)</span>
+            <img src="images/desert10.jpg" alt="Брауни" class="menu-pick-thumb">
+            <div class="counter-box">
+              <button type="button" class="count-btn minus">—</button>
+              <span class="count-num">0</span>
+              <button type="button" class="count-btn plus">+</button>
+            </div>
+          </div>
+        </div>
+        <input type="hidden" name="Выбранный_Десерт" id="dessertInput">
+      </div>
+      
+      <label>Комментарий (необязательно)</label>
+      <textarea name="comment" placeholder="Например: столик у окна" maxlength="200"></textarea>
+
+      <div class="booking-summary" id="bookingOrderSummary">Предзаказ к столику: не выбран</div>
+
+      <input type="hidden" name="_subject" value="Новая бронь столика">
+
+      <button type="submit" class="btn">Забронировать столик</button>
+
+    </form>
+
+    <script>
+      function refreshOrderSummary() {
+        const summaryBox = document.getElementById('bookingOrderSummary');
+        if (!summaryBox) return;
+        const teaVal = document.getElementById('teaInput')?.value || '';
+        const dessertVal = document.getElementById('dessertInput')?.value || '';
+        const parts = [teaVal, dessertVal].filter(Boolean);
+        summaryBox.textContent = parts.length
+          ? 'Предзаказ к столику: ' + parts.join(' • ')
+          : 'Предзаказ к столику: не выбран';
+      }
+
+      function initCounterDropdown(dropdownId, inputId, defaultText) {
+        const dropdown = document.getElementById(dropdownId);
+        const header = dropdown.querySelector('.js-dropdown-header');
+        const items = dropdown.querySelectorAll('.js-dropdown-item');
+        const hiddenInput = document.getElementById(inputId);
+
+        header.addEventListener('click', function(e) {
+          e.stopPropagation();
+          document.querySelectorAll('.js-dropdown').forEach(el => {
+            if (el !== dropdown) el.classList.remove('active');
+          });
+          dropdown.classList.toggle('active');
+        });
+
+        dropdown.querySelector('.js-dropdown-list').addEventListener('click', function(e) {
+          e.stopPropagation();
+        });
+
+        items.forEach(item => {
+          const btnMinus = item.querySelector('.minus');
+          const btnPlus = item.querySelector('.plus');
+          const countNum = item.querySelector('.count-num');
+          let count = 0;
+
+          btnPlus.addEventListener('click', function() {
+            count++;
+            updateItemState();
+          });
+
+          btnMinus.addEventListener('click', function() {
+            if (count > 0) {
+              count--;
+              updateItemState();
+            }
+          });
+
+          function updateItemState() {
+            countNum.innerText = count;
+            if (count > 0) {
+              item.classList.add('has-count');
+            } else {
+              item.classList.remove('has-count');
+            }
+            updateTotalSummary();
+          }
+        });
+
+        function updateTotalSummary() {
+          let summaryArray = [];
+          let totalItemsCount = 0;
+
+          items.forEach(item => {
+            const count = parseInt(item.querySelector('.count-num').innerText, 10);
+            if (count > 0) {
+              const name = item.getAttribute('data-name');
+              summaryArray.push(`${name} (x${count})`);
+              totalItemsCount += count;
+            }
+          });
+
+          if (totalItemsCount > 0) {
+            header.innerHTML = `Выбрано позиций: ${totalItemsCount} <span>▼</span>`;
+            hiddenInput.value = summaryArray.join(', ');
+          } else {
+            header.innerHTML = `${defaultText} <span>▼</span>`;
+            hiddenInput.value = '';
+          }
+
+          refreshOrderSummary();
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        initCounterDropdown('teaDropdown', 'teaInput', 'Нажмите, чтобы выбрать чай...');
+        initCounterDropdown('dessertDropdown', 'dessertInput', 'Нажмите, чтобы выбрать десерт...');
+        refreshOrderSummary();
+
+        document.addEventListener('click', function() {
+          document.querySelectorAll('.js-dropdown').forEach(el => el.classList.remove('active'));
+        });
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const toTopBtn = document.querySelector(".to-top");
+        if (!toTopBtn) return;
+
+        toTopBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+          });
+        });
+      });
+
+const phoneInput = document.getElementById('phoneInput');
+      if (phoneInput) {
+        function formatRuPhone(rawValue) {
+          let digits = rawValue.replace(/\D/g, '');
+          if (!digits) return '';
+          if (digits[0] === '7' || digits[0] === '8') {
+            digits = digits.slice(1);
+          }
+          digits = digits.slice(0, 10);
+
+          let result = '+7';
+          if (digits.length > 0) result += ' ' + digits.slice(0, 3);
+          if (digits.length > 3) result += ' ' + digits.slice(3, 6);
+          if (digits.length > 6) result += '-' + digits.slice(6, 8);
+          if (digits.length > 8) result += '-' + digits.slice(8, 10);
+          return result;
+        }
+
+        phoneInput.addEventListener('focus', () => {
+          if (!phoneInput.value) phoneInput.value = '+7 ';
+        });
+
+        phoneInput.addEventListener('input', () => {
+          phoneInput.value = formatRuPhone(phoneInput.value);
+        });
+
+        phoneInput.addEventListener('keydown', (e) => {
+          const start = phoneInput.selectionStart;
+          if ((e.key === 'Backspace' || e.key === 'Delete') && start <= 3 && phoneInput.value.startsWith('+7')) {
+            e.preventDefault();
+          }
+        });
+      }
+    </script>
+  </section>
+
+  <section class="contact-extra container">
+    <div class="contact-box premium-social">
+      <h3>Мы в соцсетях</h3>
+      <div class="social-premium">
+
+        <a href="https://ok.ru/profile/910107574847" target="_blank" class="soc ok">
+          <img src="images/odnoklassniki.png" alt="OK" class="soc-img"> Одноклассники
+        </a>
+
+        <a href="https://vk.com/bvfh1997" target="_blank" class="soc vk">
+          <img src="images/free-icon-vk-3670055.png" alt="VK" class="soc-img"> ВКонтакте
+        </a>
+
+        <a href="https://t.me/Tetokago" target="_blank" class="soc tg">
+          <img src="images/free-icon-telegram-2111646.png" alt="TG" class="soc-img"> Telegram
+        </a>
+
+        <a href="https://chat.whatsapp.com/HswV13W2cLyAxVpJfPEC1D" target="_blank" class="soc wa">
+          <img src="images/free-icon-whatsapp-5968841.png" alt="WA" class="soc-img"> WhatsApp
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+<section class="map container">
+    <h2 class="title-section">Мы находимся здесь — приходите в гости!</h2>
+
+    <div class="map-frame">
+      <iframe 
+        src="https://yandex.ru/map-widget/v1/?ll=39.961232%2C44.679410&z=16&pt=39.961232,44.679410,pm2rdm" 
+        width="100%" 
+        height="400" 
+        frameborder="0">
+      </iframe>
+    </div>
+
+  </section>
+  <a href="#" class="to-top">↑</a>
+</main>
+
+<footer class="footer-new">
+
+  <div class="container footer-grid">
+
+    <div class="footer-box">
+      <h3>Чайный дом «Уют»</h3>
+      <p>
+        Тёплый чай, домашние десерты и атмосфера спокойствия каждый день.
+        Место, куда хочется возвращаться снова.
+      </p>
+    </div>
+
+    <div class="footer-box">
+      <h4>Навигация</h4>
+      <a href="index.html">Главная</a>
+      <a href="menu.html">Меню</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="about.html">О нас</a>
+      <a href="contacts.html">Контакты</a>
+    </div>
+
+    <div class="footer-box">
+      <h4>Контакты</h4>
+      <p>📍 Майкоп, ст. Ханская, ул. Ленина 54</p>
+      <p>📞 +7 (962) 861-08-15</p>
+      <p>🕐 Ежедневно: 10:00 – 22:00</p>
+      <p>✉ tea-uyut@mail.ru</p>
+    </div>
+
+    <div class="footer-box">
+      <h4>Мы онлайн</h4>
+      <a href="https://ok.ru/profile/910107574847">Одноклассники</a>
+      <a href="https://vk.com/bvfh1997">VK</a>
+      <a href="https://t.me/Tetokago">Telegram</a>
+      <a href="https://chat.whatsapp.com/HswV13W2cLyAxVpJfPEC1D">WhatsApp</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Чайный дом «Уют»</span>
+    <span>Сделано с теплом ☕</span>
+  </div>
+
+</footer>
+
+<div id="side-navigation-panel" class="side-nav-sidebar">
+  <div class="side-nav-header">
+    <h3>Навигация</h3>
+    <a href="#" class="side-nav-close-btn" title="Свернуть меню">×</a>
+  </div>
+  
+  <div class="side-nav-links">
+    <a href="index.html">🏠 Главная страница</a>
+    <a href="menu.html">🍵 Наше Чайное Меню</a>
+    <a href="gallery.html">📸 Галерея интерьера</a>
+    <a href="about.html">🌿 О нашем Чайном Доме</a>
+    <a href="contacts.html">📞 Контакты и Бронь</a>
+  </div>
+</div>
+
+</body>
+</html>

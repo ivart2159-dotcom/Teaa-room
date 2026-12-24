@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>О нас — Чайный дом «Уют»</title>
+</head>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const data = {
+    selection: {
+      title: "🌱 Свежий подбор чая",
+      text: "Обновляем ассортимент небольшими партиями и помогаем выбрать сорт под настроение — от мягкого улуна до плотного шу пуэра.",
+      href: "menu.html#tea",
+      label: "Смотреть чай в меню →"
+    },
+    desserts: {
+      title: "🍰 Домашние десерты",
+      text: "Готовим к подаче чизкейк, моти, макарон и классическую выпечку, которые не перебивают вкус заварки.",
+      href: "menu.html#desserts",
+      label: "Смотреть десерты в меню →"
+    },
+    natural: {
+      title: "🍵 Натуральный чай",
+      text: "Цельнолистовые сорта, травяные сборы и гречишный чай без искусственных ароматизаторов — завариваем с учётом температуры воды.",
+      href: "menu.html#tea",
+      label: "Перейти к разделу чая →"
+    },
+    atmosphere: {
+      title: "🛋 Уютная атмосфера",
+      text: "Тёплый свет, спокойная музыка, книги, настольные игры и столики, где удобно отдохнуть или поработать с ноутбуком.",
+      href: "gallery.html",
+      label: "Посмотреть галерею →"
+    }
+  };
+
+  const pills = document.querySelectorAll(".feature-pill");
+  const box = document.getElementById("featureInfoBox");
+  const titleEl = document.getElementById("featureInfoTitle");
+  const textEl = document.getElementById("featureInfoText");
+  const linkEl = document.getElementById("featureInfoLink");
+  const closeBtn = document.getElementById("featureInfoClose");
+  if (!box || !pills.length) return;
+
+  let activeKey = null;
+
+  function closeBox() {
+    box.hidden = true;
+    activeKey = null;
+    pills.forEach(p => p.classList.remove("is-active"));
+  }
+
+  pills.forEach(pill => {
+    pill.addEventListener("click", () => {
+      const key = pill.dataset.feature;
+      const item = data[key];
+      if (!item) return;
+
+      if (activeKey === key) {
+        closeBox();
+        return;
+      }
+
+      activeKey = key;
+      pills.forEach(p => p.classList.toggle("is-active", p === pill));
+      titleEl.textContent = item.title;
+      textEl.textContent = item.text;
+      linkEl.href = item.href;
+      linkEl.textContent = item.label;
+      box.hidden = false;
+    });
+  });
+
+  closeBtn?.addEventListener("click", closeBox);
+});
+</script>
+
+<body class="page-about">
+
+<header>
+  <div class="container" style="display: flex; align-items: center; justify-content: space-between; position: relative;">
+    
+    <div class="header-left-menu-box">
+      <a href="#side-navigation-panel" class="side-nav-trigger-btn">☰ Разделы</a>
+    </div>
+
+<div class="logo">
+  <a href="index.html" class="logo-link">
+    <img src="images/logo6.jpg" alt="Логотип" class="logo-icon">
+    <span>Чайный дом «Уют»</span>
+  </a>
+</div>
+    
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="menu.html">Меню</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="about.html">О нас</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+  <h1 align="center">Место, где чай пахнет домом 🍵</h1>
+
+  <p class="about-text">
+    Мы — небольшая семейная чайная, открытая в 2025 году. 
+    Мы бережно подбираем чайные листья, сами печём домашние десерты и создаём атмосферу тепла. 
+    Здесь не просто пьют чай — здесь отдыхают душой, согреваются в непогоду и ведут приятные разговоры.
+  </p>
+
+  <section class="container about-stats-section">
+    <div class="contact-info">
+  <a href="menu.html#tea" class="contact-card">
+    <h2>30+</h2>
+    <p>Сортов чая</p>
+  </a>
+  <a href="menu.html#desserts" class="contact-card">
+    <h2>15+</h2>
+    <p>Видов десертов</p>
+  </a>
+  <div class="contact-card">
+    <h2>2025</h2>
+    <p>Год основания</p>
+  </div>
+</div>
+  </section>
+
+<div class="about-features" role="tablist" aria-label="Особенности чайной">
+  <button type="button" class="feature-pill" data-feature="selection">🌱 Свежий подбор чая</button>
+  <button type="button" class="feature-pill" data-feature="desserts">🍰 Домашние десерты</button>
+  <button type="button" class="feature-pill" data-feature="natural">🍵 Натуральный чай</button>
+  <button type="button" class="feature-pill" data-feature="atmosphere">🛋 Уютная атмосфера</button>
+</div>
+
+<div id="featureInfoBox" class="feature-info-box" hidden>
+  <div class="feature-info-head">
+    <strong id="featureInfoTitle"></strong>
+    <button type="button" id="featureInfoClose" class="feature-info-close" aria-label="Закрыть">×</button>
+  </div>
+  <p id="featureInfoText"></p>
+  <a id="featureInfoLink" href="menu.html" class="feature-info-link">Перейти →</a>
+</div>
+
+  <p class="about-story">
+    Всё началось с маленькой домашней кухни и большой любви к чаю. 
+    Мы хотели создать место, куда искренне хочется возвращаться в любой день за теплом и спокойствием. 
+    И теперь «Уют» — это не просто чайная, а важная и дружная часть нашего города.
+  </p>
+
+  <section class="team container">
+    <h2 class="title-section" style="display: block; text-align: center; width: 95%;">Наша команда</h2>
+    <p style="text-align: center; color: black; margin-bottom: 30px; ">
+      Нажмите на карточку мастера, чтобы познакомиться с ним поближе!
+    </p>
+
+    <div class="team-grid">
+      <a href="#master-anna" class="team-card">
+        <img src="images/girl.jpg" alt="Анна — Главный мастер чая">
+        <h3>Анна</h3>
+        <p>Главный мастер чая</p>
+        <span class="experience">Стаж: 6 лет</span>
+      </a>
+
+      <a href="#master-maksim" class="team-card">
+        <img src="images/maksim.jpg" alt="Максим — Обжарщик и владелец">
+        <h3>Максим</h3>
+        <p>Обжарщик / владелец</p>
+        <span class="experience">Стаж: 8 лет</span>
+      </a>
+
+      <a href="#master-katya" class="team-card">
+        <img src="images/girl2.jpg" alt="Катя — Кондитер">
+        <h3>Катя</h3>
+        <p>Кондитер</p>
+        <span class="experience">Стаж: 5 лет</span>
+      </a>
+
+      <a href="#master-ivan" class="team-card">
+        <img src="images/ivan2.jpg" alt="Иван — Бариста">
+        <h3>Иван</h3>
+        <p>Бариста</p>
+        <span class="experience">Стаж: 3 года</span>
+      </a>
+    </div>
+  </section>
+
+<div id="master-anna" class="crew-popup-overlay">
+  <div class="crew-popup-box">
+    <a href="#team" class="crew-popup-x" aria-label="Закрыть">×</a>
+    <img src="images/girl.jpg" alt="Анна — Главный мастер чая" class="crew-popup-photo">
+    <h2 class="crew-popup-name">Анна</h2>
+    <p class="crew-popup-role"><b>Роль:</b> Главный мастер чая · Стаж 6 лет</p>
+    <p class="crew-popup-text">
+      Отвечает за чайную карту «Уюта», подбирает партии улунов, красных и выдержанных сортов и проводит дегустации для гостей. Точно выверяет температуру воды и проливы, чтобы раскрыть сладость листа без горечи.
+    </p>
+    <ul class="crew-popup-meta">
+      <li><b>Специализация:</b> Гунфу Ча, красные и выдержанные чаи</li>
+      <li><b>Совет гостю:</b> Для первого знакомства с пуэром начните с мягкого пролива</li>
+    </ul>
+    <p class="crew-popup-favorite"><i>Любимый сорт: Выдержанный Шу Пуэр</i></p>
+    <a href="#team" class="crew-popup-close-btn">Закрыть</a>
+  </div>
+</div>
+
+<div id="master-maksim" class="crew-popup-overlay">
+  <div class="crew-popup-box">
+    <a href="#team" class="crew-popup-x" aria-label="Закрыть">×</a>
+    <img src="images/maksim.jpg" alt="Максим — Обжарщик и владелец" class="crew-popup-photo">
+    <h2 class="crew-popup-name">Максим</h2>
+    <p class="crew-popup-role"><b>Роль:</b> Обжарщик / владелец · Стаж 8 лет</p>
+    <p class="crew-popup-text">
+      Основатель «Уюта». Лично проверяет поставки из чайных регионов и занимается бережной дообжаркой, чтобы подчеркнуть дымные, карамельные и пряные ноты.
+    </p>
+    <ul class="crew-popup-meta">
+      <li><b>Специализация:</b> Поставки, обжарка улунов, авторские купажи</li>
+      <li><b>Совет гостю:</b> Попробуйте копчёный чай в прохладный вечер</li>
+    </ul>
+    <p class="crew-popup-favorite"><i>Любимый сорт: Копчёный Сяо Чжун</i></p>
+    <a href="#team" class="crew-popup-close-btn">Закрыть</a>
+  </div>
+</div>
+
+<div id="master-katya" class="crew-popup-overlay">
+  <div class="crew-popup-box">
+    <a href="#team" class="crew-popup-x" aria-label="Закрыть">×</a>
+    <img src="images/girl2.jpg" alt="Катя — Кондитер" class="crew-popup-photo">
+    <h2 class="crew-popup-name">Катя</h2>
+    <p class="crew-popup-role"><b>Роль:</b> Кондитер · Стаж 5 лет</p>
+    <p class="crew-popup-text">
+      Создаёт десерты, которые не перебивают аромат листа, а дополняют его: нежные тарты, моти, чизкейки и макарон с умеренной сладостью.
+    </p>
+    <ul class="crew-popup-meta">
+      <li><b>Специализация:</b> Чайные тарты, моти, макарон</li>
+      <li><b>Пара к чаю:</b> Лавандовый тарт + светлый улун</li>
+    </ul>
+    <p class="crew-popup-favorite"><i>Любимый десерт: Лавандовый тарт</i></p>
+    <a href="#team" class="crew-popup-close-btn">Закрыть</a>
+  </div>
+</div>
+
+<div id="master-ivan" class="crew-popup-overlay">
+  <div class="crew-popup-box">
+    <a href="#team" class="crew-popup-x" aria-label="Закрыть">×</a>
+    <img src="images/ivan2.jpg" alt="Иван — Чайный сомелье" class="crew-popup-photo">
+    <h2 class="crew-popup-name">Иван</h2>
+    <p class="crew-popup-role"><b>Роль:</b> Чайный сомелье · Стаж 3 года</p>
+    <p class="crew-popup-text">
+      Помогает подобрать травяные сборы, гречишный чай и тёплые сезонные напитки под настроение, а также собирает заказы с собой.
+    </p>
+    <ul class="crew-popup-meta">
+      <li><b>Специализация:</b> Травяные сборы, Ку Цяо, чай to-go</li>
+      <li><b>Совет гостю:</b> Вечером берите сборы без кофеина</li>
+    </ul>
+    <p class="crew-popup-favorite"><i>Любимый сорт: Саган-Дайля с облепихой</i></p>
+    <a href="#team" class="crew-popup-close-btn">Закрыть</a>
+  </div>
+</div>
+
+  <section class="team container">
+    <h2 class="title-section" style="display: block; text-align: center; width: 95%; margin-top: 40px;">Атмосфера нашей чайной</h2>
+    <div class="about-gallery-grid">
+      <img src="images/фото1.jpg" alt="Интерьер Чайного дома Уют">
+      <img src="images/фото2.png" alt="Процесс заваривания чая">
+      <img src="images/фото3.jpg" alt="Наши фирменные десерты">
+      <img src="images/фото4.jpg" alt="Уютное кресло у окна">
+      <img src="images/фото5.jpg" alt="Чайная посуда ручной работы">
+      <img src="images/фото6.jpg" alt="Гости в нашей чайной">
+      <img src="images/фото7.jpg" alt="Атмосфера">
+      <img src="images/фото8.jpg" alt="Детали интерьера">
+    </div>
+  </section>
+
+  <div style="text-align:center; margin:50px 0;">
+    <a href="menu.html" class="btn">Посмотреть меню</a>
+  </div>
+
+</main>
+
+<footer class="footer-new">
+  <div class="container footer-grid">
+    <div class="footer-box">
+      <h3>Чайный дом «Уют»</h3>
+      <p>Тёплый чай, домашние десерты и атмосфера спокойствия каждый день. Место, куда хочется возвращаться снова.</p>
+    </div>
+
+    <div class="footer-box">
+      <h4>Навигация</h4>
+      <a href="index.html">Главная</a>
+      <a href="menu.html">Меню</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="about.html">О нас</a>
+      <a href="contacts.html">Контакты</a>
+    </div>
+
+    <div class="footer-box">
+      <h4>Контакты</h4>
+      <p>📍 Майкоп, ст. Ханская, ул. Ленина 54</p>
+      <p>📞 +7 (962) 861-08-15</p>
+      <p>🕐 Ежедневно: 10:00 – 22:00</p>
+      <p>✉ tea-uyut@mail.ru</p>
+    </div>
+
+    <div class="footer-box">
+      <h4>Мы онлайн</h4>
+      <a href="https://ok.ru/profile/910107574847">Одноклассники</a>
+      <a href="https://vk.com/bvfh1997">VK</a>
+      <a href="https://t.me/Tetokago">Telegram</a>
+      <a href="https://chat.whatsapp.com/HswV13W2cLyAxVpJfPEC1D">WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom-new" style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #533B2F; color: #928475; font-size: 14px;">
+    <span>© 2026 Чайный дом «Уют» — Сделано с теплом ☕</span>
+  </div>
+</footer>
+
+<a href="#" class="to-top">↑</a> 
+
+<div id="side-navigation-panel" class="side-nav-sidebar">
+    <div class="side-nav-header">
+      <h3>Навигация</h3>
+      <a href="#" class="side-nav-close-btn" title="Свернуть меню">×</a>
+    </div>
+    
+    <div class="side-nav-links">
+      <a href="index.html">🏠 Главная страница</a>
+      <a href="menu.html">🍵 Наше Чайное Меню</a>
+      <a href="gallery.html">📸 Галерея интерьера</a>
+      <a href="about.html">🌿 О нашем Чайном Доме</a>
+      <a href="contacts.html">📞 Контакты и Бронь</a>
+    </div>
+  </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const toTopBtn = document.querySelector(".to-top");
+  if (!toTopBtn) return;
+
+  toTopBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+});
+</script>
+
+</body>
+</html>

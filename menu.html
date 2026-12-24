@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Меню — Чайный дом «Уют»</title>
+
+<script>
+function filterMenu() {
+  const search = document.getElementById("searchInput").value.toLowerCase().trim();
+  const activeFilter = document.querySelector(".filter-btn.active")?.dataset.filter || "all";
+  
+  const teaSection = document.querySelector("h2#tea")?.closest("section");
+  const dessertSection = document.querySelector("h2#desserts")?.closest("section");
+  
+  const teaCards = teaSection ? teaSection.querySelectorAll(".menu-card") : [];
+  const dessertCards = dessertSection ? dessertSection.querySelectorAll(".menu-card") : [];
+
+  let visibleTea = 0;
+  let visibleDessert = 0;
+
+  teaCards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    const isHit = !!card.querySelector(".badge.hit");
+    const matchesSearch = text.includes(search);
+    const matchesFilter = activeFilter === "all" || activeFilter === "tea" || (activeFilter === "hit" && isHit);
+
+    if (matchesSearch && matchesFilter) {
+      card.style.display = "";
+      visibleTea++;
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  dessertCards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    const isHit = !!card.querySelector(".badge.hit");
+    const matchesSearch = text.includes(search);
+    const matchesFilter = activeFilter === "all" || activeFilter === "dessert" || (activeFilter === "hit" && isHit);
+
+    if (matchesSearch && matchesFilter) {
+      card.style.display = "";
+      visibleDessert++;
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  if (teaSection) {
+    teaSection.style.display = (activeFilter === "dessert" || visibleTea === 0) ? "none" : "";
+  }
+  if (dessertSection) {
+    dessertSection.style.display = (activeFilter === "tea" || visibleDessert === 0) ? "none" : "";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      filterMenu();
+    });
+  });
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const toTopBtn = document.querySelector(".to-top");
+  if (!toTopBtn) return;
+
+  toTopBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  let savedScrollY = 0;
+  let activeModal = null;
+
+  function closeProductModal(e) {
+    if (e) e.preventDefault();
+    if (!activeModal) return;
+
+    activeModal.classList.remove("is-open");
+    activeModal = null;
+
+    window.scrollTo({
+      top: savedScrollY,
+      behavior: "instant"
+    });
+  }
+
+  document.querySelectorAll(".menu-card[href^='#item']").forEach(card => {
+    card.addEventListener("click", (e) => {
+      const targetId = card.getAttribute("href");
+      const modal = document.querySelector(targetId);
+      if (!modal || !modal.classList.contains("modal")) return;
+
+      e.preventDefault();
+      savedScrollY = window.scrollY;
+      activeModal = modal;
+      modal.classList.add("is-open");
+    });
+  });
+
+  document.querySelectorAll(".modal .close").forEach(btn => {
+    btn.addEventListener("click", closeProductModal);
+  });
+
+  document.querySelectorAll(".modal").forEach(modal => {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        closeProductModal(e);
+      }
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && activeModal) {
+      closeProductModal(e);
+    }
+  });
+});
+</script>
+</head>
+
+<body class="page-menu">
+
+<header>
+  <div class="container" style="display: flex; align-items: center; justify-content: space-between; position: relative;">
+    
+    <div class="header-left-menu-box">
+      <a href="#side-navigation-panel" class="side-nav-trigger-btn">☰ Разделы</a>
+    </div>
+
+<div class="logo">
+  <a href="index.html" class="logo-link">
+    <img src="images/logo6.jpg" alt="Логотип" class="logo-icon">
+    <span>Чайный дом «Уют»</span>
+  </a>
+</div>
+    
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="menu.html">Меню</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="about.html">О нас</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+  <div class="container">
+    <h1 class="title-main">Меню</h1>
+
+<div class="search-box">
+  <input type="text" id="searchInput" placeholder="Поиск по названию..." oninput="filterMenu()">
+  <button onclick="filterMenu()" class="btn-menu-search">Найти</button>
+</div>
+
+<div class="filters" id="menuFilters">
+  <button class="filter-btn active" data-filter="all">Все</button>
+  <button class="filter-btn" data-filter="tea">Чай</button>
+  <button class="filter-btn" data-filter="dessert">Десерты</button>
+  <button class="filter-btn" data-filter="hit">Хиты</button>
+</div>
+
+  </div>
+
+
+  <section class="container">
+    <h2 id="tea" class="title-section">Чай</h2>
+    <div class="menu-grid">
+
+      <a href="#item0" class="menu-card" id="tea-green">
+        <div class="badge hit">Хит</div>
+        <img src="images/teaa1.jpg">
+        <h3>Зелёный чай</h3>
+        <p class="price">160 ₽</p>
+      </a>
+
+      <a href="#item1" class="menu-card">
+        <img src="images/teaa2.jpg" height="220">
+        <h3>Чёрный чай</h3>
+        <p class="price">170 ₽</p>
+      </a>
+
+      <a href="#item2" class="menu-card">
+        <div class="badge hit">Хит</div>
+        <img src="images/teaa3.jpg" height="220">
+        <h3>Молочный улун</h3>
+        <p class="price">180 ₽</p>
+      </a>
+
+      <a href="#item3" class="menu-card" id="cappuccino">
+        <img src="images/teaa4.jpg" height="220">
+        <h3>Матча</h3>
+        <p class="price">190 ₽</p>
+      </a>
+
+      <a href="#item4" class="menu-card" id="latte">
+        <img src="images/teaa5.jpg" height="220">
+        <h3>Чай с молоком</h3>
+        <p class="price">200 ₽</p>
+      </a>
+
+      <a href="#item5" class="menu-card" id="tea-chine">
+        <div class="badge hit">Хит</div>
+        <img src="images/teaa6.jpg" height="220">
+        <h3>Би Ло Чунь</h3>
+        <p class="price">210 ₽</p>
+      </a>
+
+      <a href="#item6" class="menu-card">
+        <img src="images/teaa7.jpg" height="220">
+        <h3>Красный чай</h3>
+        <p class="price">220 ₽</p>
+      </a>
+
+      <a href="#item7" class="menu-card">
+        <img src="images/teaa8.jpg" height="220">
+        <h3>Шу пуэр</h3>
+        <p class="price">230 ₽</p>
+      </a>
+
+      <a href="#item8" class="menu-card">
+        <img src="images/teaa9.jpg" height="220">
+        <h3>Жасминовый чай</h3>
+        <p class="price">240 ₽</p>
+      </a>
+
+      <a href="#item9" class="menu-card">
+        <img src="images/teaa10.jpg" height="220">
+        <h3>Холодный чай со льдом</h3>
+        <p class="price">250 ₽</p>
+      </a>
+
+      <a href="#item10" class="menu-card">
+        <img src="images/teaa11.jpg" height="220">
+        <h3>Чай с мёдом</h3>
+        <p class="price">240 ₽</p>
+      </a>
+
+      <a href="#item11" class="menu-card" id="tealemon">
+        <img src="images/tea35.jpg" height="220">
+        <h3>Чай с лимоном</h3>
+        <p class="price">240 ₽</p>
+      </a>
+
+      <a href="#item12" class="menu-card">
+        <img src="images/teaa13.png" height="220">
+        <h3>Имбирный чай c лимоном</h3>
+        <p class="price">240 ₽</p>
+      </a>
+
+      <a href="#item13" class="menu-card" id="raspberry-tea">
+        <div class="badge new">Новинка</div>
+        <img src="images/teaa14.jpg" height="220">
+        <h3>Чай с малиной и мятой</h3>
+        <p class="price">240 ₽</p>
+      </a>
+
+      <a href="#item24" class="menu-card" id="tea-dark-tea">
+        <div class="badge hit">Хит</div>
+        <img src="images/teaa15.jpg" height="220">
+        <h3>Да Хун Пао</h3>
+        <p class="price">260 ₽</p>
+      </a>
+
+      <a href="#item25" class="menu-card">
+        <img src="images/teaa16.jpg" height="220">
+        <h3>Облепиховый чай</h3>
+        <p class="price">240 ₽</p>
+      </a>
+
+      <a href="#item26" class="menu-card">
+        <img src="images/teaa17.jpg" height="220">
+        <h3>Тайский синий чай</h3>
+        <p class="price">210 ₽</p>
+      </a>
+
+      <a href="#item27" class="menu-card" id="tea-gretcha">
+        <div class="badge new">Новинка</div>
+        <img src="images/teaa18.jpg" height="220">
+        <h3>Гречишный чай (Ку Цяо)</h3>
+        <p class="price">190 ₽</p>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="container">
+    <h2 id="desserts" class="title-section">Десерты</h2>
+    <div class="menu-grid">
+
+      <a href="#item14" class="menu-card">
+        <img src="images/desert1.jpg" height="220">
+        <h3>Тирамису</h3>
+        <p class="price">195 ₽</p>
+      </a>
+
+      <a href="#item15" class="menu-card" id="moti">
+        <img src="images/desert2.jpg" height="220">
+        <h3>Моти</h3>
+        <p class="price">210 ₽</p>
+      </a>
+
+      <a href="#item16" class="menu-card">
+        <img src="images/desert3.jpg" height="220">
+        <h3>Паштел де ната</h3>
+        <p class="price">225 ₽</p>
+      </a>
+
+      <a href="#item17" class="menu-card">
+        <img src="images/desert4.jpg" height="220">
+        <h3>Пахлава</h3>
+        <p class="price">240 ₽</p>
+      </a>
+
+      <a href="#item18" class="menu-card">
+        <img src="images/desert5.jpg" height="220">
+        <h3>Панна котта</h3>
+        <p class="price">255 ₽</p>
+      </a>
+
+      <a href="#item19" class="menu-card" id="macaron">
+        <div class="badge new">Новинка</div>
+        <img src="images/desert6.jpg" height="220">
+        <h3>Макарон</h3>
+        <p class="price">270 ₽</p>
+      </a>
+
+      <a href="#item20" class="menu-card" id="cheesecake">
+        <img src="images/desert7.jpg" height="220">
+        <h3>Чизкейк</h3>
+        <p class="price">285 ₽</p>
+      </a>
+
+      <a href="#item21" class="menu-card">
+        <img src="images/desert8.jpg" height="220">
+        <h3>Крем-брюле</h3>
+        <p class="price">300 ₽</p>
+      </a>
+
+      <a href="#item22" class="menu-card">
+        <div class="badge new">Новинка</div>
+        <img src="images/desert9.jpg" height="220">
+        <h3>Торт вишневый</h3>
+        <p class="price">315 ₽</p>
+      </a>
+
+      <a href="#item23" class="menu-card">
+        <img src="images/desert10.jpg" height="220">
+        <h3>Брауни</h3>
+        <p class="price">330 ₽</p>
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<div id="item0" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa1.jpg" alt="Зелёный чай" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Зелёный чай</h2>
+      <p class="modal-desc">Лёгкий и освежающий чай с мягким травянистым вкусом и тонким ароматом. Отлично бодрит и дарит ощущение свежести.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 5 ккал</p>
+        <p>Объём: 400 мл</p>
+        <p>Заваривание: 80 °C</p>
+        <p>Цена: 160 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: в чайнике для компании или в пиале</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item1" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa2.jpg" alt="Чёрный чай" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Чёрный чай</h2>
+      <p class="modal-desc">Классический насыщенный чай с глубоким вкусом и приятной терпкостью. Идеален для уютного чаепития.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 6 ккал</p>
+        <p>Объём: 400 мл</p>
+        <p>Заваривание: 95 °C</p>
+        <p>Цена: 170 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: горячий настой, хорошо сочетается с десертами</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item2" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa3.jpg" alt="Молочный улун" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Молочный улун</h2>
+      <p class="modal-desc">Нежный элитный чай с кремовыми нотками, мягким вкусом и сладковатым послевкусием.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 8 ккал</p>
+        <p>Объём: 400 мл</p>
+        <p>Заваривание: 85 °C</p>
+        <p>Цена: 180 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: выдерживает несколько проливов без потери аромата</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item3" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa4.jpg" alt="Матча" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Матча</h2>
+      <p class="modal-desc">Японский порошковый зелёный чай с насыщенным вкусом, ярким цветом и бодрящим эффектом.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 18 ккал</p>
+        <p>Объём: 350 мл</p>
+        <p>Заваривание: 75 °C</p>
+        <p>Цена: 190 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: взбивается венчиком до нежной пенки</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item4" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa5.jpg" alt="Чай с молоком" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Чай с молоком</h2>
+      <p class="modal-desc">Нежный ароматный чай с добавлением молока. Мягкий вкус и приятная сливочная текстура.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 65 ккал</p>
+        <p>Объём: 400 мл</p>
+        <p>Заваривание: 90 °C</p>
+        <p>Цена: 200 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: мягкий согревающий вариант для дневного отдыха</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item5" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa6.jpg" alt="Би Ло Чунь" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Би Ло Чунь</h2>
+      <p class="modal-desc">Китайский зелёный чай премиум-класса с фруктовыми оттенками и свежим ароматом весенних листьев.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 4 ккал</p>
+        <p>Объём: 400 мл</p>
+        <p>Заваривание: 80 °C</p>
+        <p>Цена: 210 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: тонкий весенний букет с цветочным оттенком</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item6" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa7.jpg" alt="Красный чай" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Красный чай</h2>
+      <p class="modal-desc">Ароматный чай с насыщенным вкусом, медовыми нотками и согревающим эффектом.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 6 ккал</p>
+        <p>Объём: 400 мл</p>
+        <p>Заваривание: 92 °C</p>
+        <p>Цена: 220 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: обволакивающий вкус без лишней горечи</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item7" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa8.jpg" alt="Шу пуэр" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Шу пуэр</h2>
+      <p class="modal-desc">Выдержанный китайский чай с глубоким древесным ароматом и мягким землистым вкусом.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 5 ккал</p>
+        <p>Объём: 400 мл</p>
+        <p>Заваривание: 98 °C</p>
+        <p>Цена: 230 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: плотный тёмный настой для спокойного вечера</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item8" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa9.jpg" alt="Жасминовый чай" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Жасминовый чай</h2>
+      <p class="modal-desc">Лёгкий зелёный чай с тонким цветочным ароматом жасмина и приятным мягким вкусом.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 5 ккал</p>
+        <p>Объём: 400 мл</p>
+        <p>Заваривание: 80 °C</p>
+        <p>Цена: 240 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: освежающий цветочный аромат, хорошо к выпечке</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item9" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa10.jpg" alt="Холодный чай со льдом" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Холодный чай со льдом</h2>
+      <p class="modal-desc">Освежающий охлаждённый чай со льдом, идеально подходит для жаркого дня.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 28 ккал</p>
+        <p>Объём: 450 мл</p>
+        <p>Подача: со льдом</p>
+        <p>Цена: 250 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: высокий стакан с цитрусовым акцентом</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item10" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa11.jpg" alt="Чай с мёдом" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Чай с мёдом</h2>
+      <p class="modal-desc">Согревающий чай с натуральным мёдом. Мягкий вкус и приятный аромат.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 55 ккал</p>
+        <p>Объём: 400 мл</p>
+        <p>Заваривание: 85 °C</p>
+        <p>Цена: 240 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: натуральный мёд добавляется в тёплый настой</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item11" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/tea35.jpg" alt="Чай с лимоном" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Чай с лимоном</h2>
+      <p class="modal-desc">Классический чай с долькой лимона. Освежающий вкус с лёгкой кислинкой.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 18 ккал</p>
+        <p>Объём: 400 мл</p>
+        <p>Заваривание: 90 °C</p>
+        <p>Цена: 240 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: свежий лимон подчёркивает пряность заварки</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item12" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa13.png" alt="Имбирный чай с лимоном" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Имбирный чай с лимоном</h2>
+      <p class="modal-desc">Пряный согревающий чай с имбирём и лимоном. Отлично бодрит и согревает.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 30 ккал</p>
+        <p>Объём: 400 мл</p>
+        <p>Заваривание: 92 °C</p>
+        <p>Цена: 240 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: корень имбиря и цитрус для прохладной погоды</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item13" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa14.jpg" alt="Чай с малиной и мятой" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Чай с малиной и мятой</h2>
+      <p class="modal-desc">Ароматный ягодный чай с малиной и свежей мятой. Нежный и яркий вкус.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 35 ккал</p>
+        <p>Объём: 400 мл</p>
+        <p>Заваривание: 88 °C</p>
+        <p>Цена: 240 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: баланс ягодной сладости и мятной свежести</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item14" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/desert1.jpg" alt="Тирамису" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Тирамису</h2>
+      <p class="modal-desc">Итальянский десерт с нежным кремом маскарпоне, печеньем савоярди и ароматом кофе.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 290 ккал</p>
+        <p>Вес: 150 г</p>
+        <p>Состав: маскарпоне, какао</p>
+        <p>Цена: 195 ₽</p>
+      </div>
+      <p class="modal-extra">Пара к чаю: чёрный чай или красный чай</p>
+      <div class="modal-actions"><a href="#desserts" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item15" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/desert2.jpg" alt="Моти" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Моти</h2>
+      <p class="modal-desc">Японский рисовый десерт с нежной текстурой и сладкой начинкой внутри.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 210 ккал</p>
+        <p>Вес: 120 г</p>
+        <p>Состав: рисовое тесто, крем</p>
+        <p>Цена: 210 ₽</p>
+      </div>
+      <p class="modal-extra">Пара к чаю: матча, зелёный чай или улун</p>
+      <div class="modal-actions"><a href="#desserts" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item16" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/desert3.jpg" alt="Паштел де ната" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Паштел де ната</h2>
+      <p class="modal-desc">Португальская корзиночка из слоёного теста с нежным ванильным кремом.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 260 ккал</p>
+        <p>Вес: 130 г</p>
+        <p>Состав: слоёное тесто, ваниль</p>
+        <p>Цена: 225 ₽</p>
+      </div>
+      <p class="modal-extra">Пара к чаю: классический чёрный чай</p>
+      <div class="modal-actions"><a href="#desserts" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item17" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/desert4.jpg" alt="Пахлава" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Пахлава</h2>
+      <p class="modal-desc">Восточный десерт из тонкого теста, орехов и сладкого сиропа.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 320 ккал</p>
+        <p>Вес: 140 г</p>
+        <p>Состав: орехи, мёд, тесто</p>
+        <p>Цена: 240 ₽</p>
+      </div>
+      <p class="modal-extra">Пара к чаю: шу пуэр или крепкий чёрный чай</p>
+      <div class="modal-actions"><a href="#desserts" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item18" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/desert5.jpg" alt="Панна котта" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Панна котта</h2>
+      <p class="modal-desc">Нежный сливочный итальянский десерт с ванильным вкусом и ягодным соусом.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 250 ккал</p>
+        <p>Вес: 160 г</p>
+        <p>Состав: сливки, ягоды</p>
+        <p>Цена: 255 ₽</p>
+      </div>
+      <p class="modal-extra">Пара к чаю: жасминовый или ягодный чай</p>
+      <div class="modal-actions"><a href="#desserts" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item19" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/desert6.jpg" alt="Макарон" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Макарон</h2>
+      <p class="modal-desc">Французское миндальное печенье с нежной кремовой начинкой.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 230 ккал</p>
+        <p>Вес: 90 г</p>
+        <p>Состав: миндальная мука, крем</p>
+        <p>Цена: 270 ₽</p>
+      </div>
+      <p class="modal-extra">Пара к чаю: молочный улун или зелёный чай</p>
+      <div class="modal-actions"><a href="#desserts" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item20" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/desert7.jpg" alt="Чизкейк" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Чизкейк</h2>
+      <p class="modal-desc">Нежный сливочный десерт на песочной основе с мягким ванильным вкусом.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 350 ккал</p>
+        <p>Вес: 170 г</p>
+        <p>Состав: творожный сыр, ваниль</p>
+        <p>Цена: 285 ₽</p>
+      </div>
+      <p class="modal-extra">Пара к чаю: красный чай или чай с лимоном</p>
+      <div class="modal-actions"><a href="#desserts" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item21" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/desert8.jpg" alt="Крем-брюле" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Крем-брюле</h2>
+      <p class="modal-desc">Французский десерт с нежным кремом и карамельной хрустящей корочкой.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 300 ккал</p>
+        <p>Вес: 160 г</p>
+        <p>Состав: сливки, карамель</p>
+        <p>Цена: 300 ₽</p>
+      </div>
+      <p class="modal-extra">Пара к чаю: чёрный чай или гречишный чай</p>
+      <div class="modal-actions"><a href="#desserts" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item22" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/desert9.jpg" alt="Торт вишневый" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Торт вишневый</h2>
+      <p class="modal-desc">Воздушный торт с вишнёвой начинкой, кремом и лёгкой кислинкой ягод.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 370 ккал</p>
+        <p>Вес: 180 г</p>
+        <p>Состав: бисквит, вишня, крем</p>
+        <p>Цена: 315 ₽</p>
+      </div>
+      <p class="modal-extra">Пара к чаю: шу пуэр или классический чёрный чай</p>
+      <div class="modal-actions"><a href="#desserts" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item23" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/desert10.jpg" alt="Брауни" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Брауни</h2>
+      <p class="modal-desc">Насыщенный шоколадный десерт с влажной текстурой и ярким вкусом какао.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 380 ккал</p>
+        <p>Вес: 170 г</p>
+        <p>Состав: тёмный шоколад, какао</p>
+        <p>Цена: 330 ₽</p>
+      </div>
+      <p class="modal-extra">Пара к чаю: чай с мёдом или облепиховый чай</p>
+      <div class="modal-actions"><a href="#desserts" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item24" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa15.jpg" alt="Да Хун Пао" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Да Хун Пао</h2>
+      <p class="modal-desc">Знаменитый утёсный китайский чай сильной ферментации. Обладает глубоким, слегка дымным вкусом с нотками сухофруктов и долгим согревающим послевкусием.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 4 ккал</p>
+        <p>Объём: 400 мл</p>
+        <p>Заваривание: 95 °C</p>
+        <p>Цена: 260 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: многократный пролив, глубокое послевкусие</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item25" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa16.jpg" alt="Облепиховый чай" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Облепиховый чай</h2>
+      <p class="modal-desc">Натуральный ягодный чай с ярким вкусом спелой облепихи, лёгкой кислинкой и добавлением пряного мёда. Отличный выбор для укрепления иммунитета.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 45 ккал</p>
+        <p>Объём: 450 мл</p>
+        <p>Заваривание: 90 °C</p>
+        <p>Цена: 240 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: густой ягодный настой с пряным теплом</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item26" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa17.jpg" alt="Тайский синий чай" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Тайский синий чай</h2>
+      <p class="modal-desc">Экзотический настой из цветков клитории (Анчан). Имеет удивительный ярко-синий цвет, мягкий травянистый вкус и успокаивающий эффект. При добавлении лимона меняет цвет на фиолетовый.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 2 ккал</p>
+        <p>Объём: 400 мл</p>
+        <p>Заваривание: 90 °C</p>
+        <p>Цена: 210 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: без кофеина, эффект смены оттенка с лимоном</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<div id="item27" class="modal">
+  <div class="modal-content">
+    <div class="modal-photo-wrap"><img src="images/teaa18.jpg" alt="Гречишный чай (Ку Цяо)" class="modal-photo"></div>
+    <div class="modal-info">
+      <h2>Гречишный чай (Ку Цяо)</h2>
+      <p class="modal-desc">Полезный напиток из татарской чёрной гречихи. Обладает уникальным ароматом свежей выпечки и нежным овсяно-песочным вкусом.</p>
+      <div class="modal-meta">
+        <p>Калорийность: 12 ккал</p>
+        <p>Объём: 400 мл</p>
+        <p>Заваривание: 92 °C</p>
+        <p>Цена: 190 ₽</p>
+      </div>
+      <p class="modal-extra">Подача: без кофеина, мягкий вкус сдобы</p>
+      <div class="modal-actions"><a href="#tea" class="close">Закрыть</a></div>
+    </div>
+  </div>
+</div>
+
+<a href="#" class="to-top">↑</a>
+
+<footer class="footer-new">
+
+  <div class="container footer-grid">
+
+    <div class="footer-box">
+      <h3>Чайный дом «Уют»</h3>
+      <p>
+        Тёплый чай, домашние десерты и атмосфера спокойствия каждый день.
+        Место, куда хочется возвращаться снова.
+      </p>
+    </div>
+
+    <div class="footer-box">
+      <h4>Навигация</h4>
+      <a href="index.html">Главная</a>
+      <a href="menu.html">Меню</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="about.html">О нас</a>
+      <a href="contacts.html">Контакты</a>
+    </div>
+
+    <div class="footer-box">
+      <h4>Контакты</h4>
+      <p>📍 Майкоп, ст. Ханская, ул. Ленина 54</p>
+      <p>📞 +7 (962) 861-08-15</p>
+      <p>🕐 Ежедневно: 10:00 – 22:00</p>
+      <p>✉ tea-uyut@mail.ru</p>
+    </div>
+
+
+    <div class="footer-box">
+      <h4>Мы онлайн</h4>
+      <a href="https://ok.ru/profile/910107574847">Одноклассники</a>
+      <a href="https://vk.com/bvfh1997">VK</a>
+      <a href="https://t.me/Tetokago">Telegram</a>
+      <a href="https://chat.whatsapp.com/HswV13W2cLyAxVpJfPEC1D">WhatsApp</a>
+    </div>
+
+  </div>
+
+
+  <div class="footer-bottom">
+    <span>© 2026 Чайный дом «Уют»</span>
+    <span>Сделано с теплом ☕</span>
+  </div>
+
+</footer>
+
+<div id="side-navigation-panel" class="side-nav-sidebar">
+    <div class="side-nav-header">
+      <h3>Навигация</h3>
+      <a href="#" class="side-nav-close-btn" title="Свернуть меню">×</a>
+    </div>
+    
+    <div class="side-nav-links">
+      <a href="index.html">🏠 Главная страница</a>
+      <a href="menu.html">🍵 Наше Чайное Меню</a>
+      <a href="gallery.html">📸 Галерея интерьера</a>
+      <a href="about.html">🌿 О нашем Чайном Доме</a>
+      <a href="contacts.html">📞 Контакты и Бронь</a>
+    </div>
+  </div>
+
+</body>
+</html>
